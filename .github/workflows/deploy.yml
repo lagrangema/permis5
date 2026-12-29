@@ -9,6 +9,9 @@ concurrency: deploy
 jobs:
   ftp:
     runs-on: ubuntu-latest
+    env:
+      # Les serveurs GitHub n'ont pas d'IPv6 : forcer l'IPv4 et un délai de connexion normal
+      NODE_OPTIONS: --dns-result-order=ipv4first --no-network-family-autoselection
     steps:
       - uses: actions/checkout@v4
       - name: Envoi par FTP dans le dossier permis
@@ -19,6 +22,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           server-dir: ./
+          timeout: 120000
           exclude: |
             **/.git*
             **/.git*/**
