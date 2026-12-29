@@ -1735,7 +1735,7 @@ home();
 .adzone{box-sizing:border-box;width:100%;margin:0 auto 24px;padding:0 max(16px,env(safe-area-inset-left,0px));overflow:hidden}
 .adslot{width:100%;max-width:100%;overflow:hidden;text-align:center;margin:8px 0}
 .adslot small{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.04em;margin-bottom:4px}
-.adslot ins{display:block;width:100%;max-width:100%}
+.adslot ins{display:inline-block;width:320px;height:100px;max-width:100%}@media(min-width:760px){.adslot ins{width:728px;height:90px}}
 .adslot:has(ins[data-ad-status="unfilled"]){display:none}
 .foot-links a{color:inherit}
 </style>
@@ -1751,7 +1751,7 @@ home();
   s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+encodeURIComponent(A.client);document.head.appendChild(s);
   var slots={};
   function make(key,id){var d=document.createElement("div");d.className="adslot";d.hidden=true;var sm=document.createElement("small");sm.textContent="Publicité";var ins=document.createElement("ins");
-    ins.className="adsbygoogle";ins.setAttribute("data-ad-client",A.client);ins.setAttribute("data-ad-slot",id);ins.setAttribute("data-ad-format","auto");ins.setAttribute("data-full-width-responsive","false");
+    ins.className="adsbygoogle";ins.setAttribute("data-ad-client",A.client);ins.setAttribute("data-ad-slot",id);
     d.appendChild(sm);d.appendChild(ins);zone.appendChild(d);slots[key]={el:d,pushed:false};return slots[key]}
   function show(key,id){if(!id)return;var o=slots[key]||make(key,id);o.el.hidden=false;
     if(!o.pushed&&o.el.offsetWidth>0){o.pushed=true;try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}}
