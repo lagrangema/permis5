@@ -1,0 +1,22 @@
+# Application « Permis 5 » : ce dossier ne suit pas les règles de WordPress
+DirectoryIndex index.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteOptions None
+  # Toujours en HTTPS (nécessaire pour installer l'application)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Types de fichiers pour l'application installable
+AddType application/manifest+json .webmanifest
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\.js|index\.html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Dépôt Git (déploiement Hostinger) : ne jamais servir .git ni le README
+RedirectMatch 404 /\.git
+RedirectMatch 404 /README\.md$
